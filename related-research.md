@@ -101,9 +101,7 @@ https://www.nature.com/articles/s41598-021-02571-x
 
 2. 정답 데이터(annotation)
 - 2명의 소아치과 전문의가 mesiodens 위치와 윤곽을 직접 표시
-- 신뢰도:
-- - 관찰자 간 일치도: 0.964
-- - 관찰자 내 일치도: 0.973, 0.957
+- 신뢰도: 관찰자 간 일치도 0.964 / 관찰자 내 일치도 0.973, 0.957
 
 3. 딥러닝 모델
 - 구조: U-Net 기반 semantic segmentation 모델
@@ -125,6 +123,7 @@ https://www.nature.com/articles/s41598-021-02571-x
 <img width="579" height="208" alt="image" src="https://github.com/user-attachments/assets/b58e9f70-cd5f-43de-b688-d10024268efa" />
 
 → 진단 정확도는 소아치과 전문의 > 일반의 ≈ AI > 치대생
+
 → AI는 진단 속도에서 압도적 우위 (7.5초 vs 수백 초)
 
 3. 일치도(Cohen's Kappa)
