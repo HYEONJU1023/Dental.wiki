@@ -17,10 +17,6 @@
 **Faster R-CNN** | 2단계 방식. Region Proposal Network(RPN)으로 후보영역 추출 후 분류
 **YOLO v2** | 단일단계 객체 탐지. 빠르고 효율적
 **SSD** | 다중 스케일 특징맵을 이용한 단일단계 탐지. 빠른 추론 속도
-
-</body></html><!--EndFragment-->
-</body>
-</html>
 - 각 모델은 ResNet-18/50/101을 백본으로 사용해 실험 진행.
 
 ## 성능 평가 방법
