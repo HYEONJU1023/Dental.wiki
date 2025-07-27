@@ -87,3 +87,54 @@ https://www.mdpi.com/2961782
 
 ## Link
 https://www.nature.com/articles/s41598-021-02571-x
+
+# Image segmentation of impacted mesiodens using deep learning
+## 연구 목적
+3–9세 소아 환자의 파노라마 엑스레이에서 매복된 mesiodens를 자동으로 탐지하고 분할(segmentation)하는 딥러닝 모델을 개발하고, 이 모델의 성능을 사람 전문가와 비교 평가하는 것
+
+## 연구 방법
+1. 데이터
+- 대상: 3~9세 소아 환자의 파노라마 엑스레이 850장(mesiodens 있음: 830장, 없음: 20장)
+- 촬영 장비: OP-100, Rayscan Alpha-P
+- 이미지 해상도: 2560 × 1500 픽셀
+- 데이터 전처리: ROI(관심영역)를 상악 전치부 중심으로 잘라 학습에 사용
+
+2. 정답 데이터(annotation)
+- 2명의 소아치과 전문의가 mesiodens 위치와 윤곽을 직접 표시
+- 신뢰도:
+- - 관찰자 간 일치도: 0.964
+- - 관찰자 내 일치도: 0.973, 0.957
+
+3. 딥러닝 모델
+- 구조: U-Net 기반 semantic segmentation 모델
+- 인코더(encoder)에 ResNet-18, ResNet-34, ResNet-50 사전학습(pretrained) 모델 적용해 성능 비교
+- 학습 환경: Google Colab, GPU 사용
+- 학습 횟수: 250 에폭
+
+4. 성능 지표
+- Segmentation 성능: Jaccard index, Dice coefficient
+- 진단 성능: 정확도(Accuracy), 정밀도(Precision), 재현율(Recall), F1 score, 진단 시간
+- 비교 대상: 소아치과 전문의(PS), 일반 치과의사(GP), 치대생(ST)
+
+
+## 결과
+1. Segmentation 성능
+<img width="545" height="205" alt="image" src="https://github.com/user-attachments/assets/5cae2dc1-76df-47d6-b332-186ae8798735" />
+
+2. 전문가와 성능 비교(100장의 테스트 이미지 기준)
+<img width="579" height="208" alt="image" src="https://github.com/user-attachments/assets/b58e9f70-cd5f-43de-b688-d10024268efa" />
+
+→ 진단 정확도는 소아치과 전문의 > 일반의 ≈ AI > 치대생
+→ AI는 진단 속도에서 압도적 우위 (7.5초 vs 수백 초)
+
+3. 일치도(Cohen's Kappa)
+- AI와 전문의 간: 0.767 (moderate agreement)
+- 전문의와 일반의: 0.852 (almost perfect)
+- 전문의와 치대생: 0.571 (fair)
+
+## 논의 및 결론
+- AI 모델의 F1-score는 일반 치과의사 수준으로 유사함
+- 하지만 전문의를 완전히 대체할 수준은 아님 → 더 많은 데이터와 다양한 병원에서의 훈련 필요
+- 진단 속도는 AI가 압도적 → 임상에서 보조 진단 도구로서 매우 유용
+- 현재는 상악 중절치 부위 mesiodens에 한정, ROI를 넓히고 다양한 병변으로 확장 가능성 있음
+
