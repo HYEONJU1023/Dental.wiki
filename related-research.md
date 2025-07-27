@@ -14,14 +14,9 @@
 - 분류 대상 (4개 각도): Vertical (수직), Horizontal (수평), Mesioangular (근심각), Distoangular (원심각)
 
 ## 사용된 딥러닝 모델 설명
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-모델 | 특징
--- | --
-Faster R-CNN | 2단계 방식. Region Proposal Network(RPN)으로 후보영역 추출 후 분류
-YOLO v2 | 단일단계 객체 탐지. 빠르고 효율적
-SSD | 다중 스케일 특징맵을 이용한 단일단계 탐지. 빠른 추론 속도
+**Faster R-CNN** | 2단계 방식. Region Proposal Network(RPN)으로 후보영역 추출 후 분류
+**YOLO v2** | 단일단계 객체 탐지. 빠르고 효율적
+**SSD** | 다중 스케일 특징맵을 이용한 단일단계 탐지. 빠른 추론 속도
 
 </body></html><!--EndFragment-->
 </body>
